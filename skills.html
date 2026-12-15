@@ -1,185 +1,689 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Skills | Nisha</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap');
-        :root { --primary: #2563eb; --secondary: #475569; --bg-light: #f8fafc; --text-dark: #1e293b; --text-muted: #64748b; }
-        body { display: flex; flex-direction: column; min-height: 100vh; font-family: 'Inter', sans-serif; margin: 0; overflow-x: hidden; line-height: 1.6; color: var(--text-dark); background-color: var(--bg-light); background-image: radial-gradient(#e2e8f0 1px, transparent 1px); background-size: 24px 24px; background-attachment: fixed; }
-        h1, h2, h3, h4, .btn { font-family: 'Poppins', sans-serif; }
-        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
-        header { 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-            background: rgba(248, 250, 252, 0.8); 
-            backdrop-filter: blur(10px); 
-            border-bottom: 1px solid #e2e8f0; 
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        /* ==========================================
+           SKILLS PAGE
+        ========================================== */
+
+        .skills-page {
+            min-height: 80vh;
+            padding: 100px 0 120px;
         }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
-        .logo { font-weight: 700; font-size: 1.5rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; }
-        .nav-links { display: flex; gap: 2rem; }
-        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.2s; position: relative; }
-        .nav-links a:hover { color: var(--primary); }
-        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: var(--primary); transition: width 0.3s ease; }
-        .nav-links a:hover::after { width: 100%; }
-        .logo svg { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.2)); }
-        .logo:hover svg { transform: rotate(360deg) scale(1.1); filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.4)); }        
-        section { padding: 6rem 0; }
-        .section-title { 
-            text-align: center; 
-            font-size: 2.5rem; 
-            margin-bottom: 2rem; 
-            color: var(--primary); 
+
+        .skills-hero {
+            max-width: 850px;
+            margin-bottom: 75px;
+        }
+
+        .skills-eyebrow {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: var(--primary);
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
             font-weight: 700;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease-out forwards;
+            letter-spacing: 2px;
         }
-        .skills-intro { 
-            text-align: center; 
-            max-width: 600px; 
-            margin: -1rem auto 2rem; 
-            font-size: 1.1rem; 
+
+        .skills-heading {
+            max-width: 800px;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            letter-spacing: -4px;
+            line-height: 1.05;
+            color: var(--secondary);
+            margin-bottom: 25px;
+        }
+
+        .skills-heading span {
+            color: var(--primary);
+        }
+
+        .skills-description {
+            max-width: 600px;
+            font-size: 1.08rem;
+            line-height: 1.9;
             color: var(--text-muted);
-            opacity: 0;
-            animation: fadeInUp 0.8s ease-out 0.2s forwards;
         }
-        .skills-grid { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
-        .skill-card { 
-            background: white; 
-            padding: 1rem 2rem; 
-            border-radius: 0.5rem; 
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
-            display: flex; 
-            align-items: center; 
-            gap: 0.75rem; 
-            font-weight: 600; 
-            color: var(--text-dark); 
-            border: 1px solid #e2e8f0; 
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            opacity: 0;
-            animation: fadeInUp 0.6s ease-out forwards;
-        }
-        .skill-card svg {
-            width: 32px; /* Make icons bigger */
-            height: 32px; /* Make icons bigger */
-        }
-        .skill-card:hover { 
-            transform: translateY(-8px) scale(1.05); 
-            box-shadow: 0 15px 30px -10px rgba(37, 99, 235, 0.3); 
-            border-color: var(--primary); 
+        
+/* HERO LAYOUT WITH DECORATIVE VISUAL */
+
+.skills-hero {
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+}
+
+.skills-hero-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.skills-visual {
+    width: 250px;
+    height: 220px;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visual-orbit {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+}
+
+.visual-orbit::before,
+.visual-orbit::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+}
+
+.visual-orbit::before {
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    top: 15px;
+    right: 25px;
+}
+
+.visual-orbit::after {
+    width: 9px;
+    height: 9px;
+    background: var(--primary);
+    bottom: 20px;
+    left: 12px;
+}
+
+.visual-window {
+    width: 165px;
+    height: 125px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(36, 36, 36, 0.10);
+    transform: rotate(-7deg);
+    position: relative;
+    z-index: 1;
+    padding: 14px;
+}
+
+.visual-window-top {
+    display: flex;
+    gap: 5px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.visual-window-top span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.visual-window-top span:nth-child(2) {
+    background: #E8C66A;
+}
+
+.visual-window-top span:nth-child(3) {
+    background: #8BA58B;
+}
+
+.visual-code {
+    margin-top: 18px;
+    font-family: monospace;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: center;
+}
+
+.visual-line {
+    height: 5px;
+    border-radius: 5px;
+    background: var(--bg-soft);
+    margin: 8px auto;
+}
+
+.visual-line.one {
+    width: 75%;
+}
+
+.visual-line.two {
+    width: 48%;
+    background: #F5C6B9;
+}
+
+.visual-star {
+    position: absolute;
+    top: 15px;
+    left: 12px;
+    color: var(--accent);
+    font-size: 2rem;
+}
+
+.visual-square {
+    position: absolute;
+    right: 4px;
+    bottom: 20px;
+    width: 27px;
+    height: 27px;
+    background: var(--accent);
+    border-radius: 7px;
+    transform: rotate(15deg);
+}
+
+/* RESPONSIVE VISUAL */
+
+@media (max-width: 850px) {
+    .skills-visual {
+        width: 190px;
+        transform: scale(0.85);
+        transform-origin: right center;
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .skills-visual {
+        align-self: center;
+        margin-top: 5px;
+        transform: scale(0.9);
+    }
+}
+
+
+        /* CATEGORY GRID */
+
+        .skills-categories {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
         }
 
-        /* Staggered Animation Delays */
-        .skill-card:nth-child(1) { animation-delay: 0.3s; }
-        .skill-card:nth-child(2) { animation-delay: 0.4s; }
-        .skill-card:nth-child(3) { animation-delay: 0.5s; }
-        .skill-card:nth-child(4) { animation-delay: 0.6s; }
-        .skill-card:nth-child(5) { animation-delay: 0.7s; }
-        .skill-card:nth-child(6) { animation-delay: 0.8s; }
+        .skill-category {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 35px;
+            min-height: 280px;
+            overflow: hidden;
+            transition: transform 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
 
-        footer { background: var(--text-dark); color: white; padding: 2rem 0; text-align: center; margin-top: auto; }
-        .footer-socials { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
-        .social-link { color: white; }
-        .bg-blob { position: fixed; width: 55vw; height: 55vw; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; filter: blur(60px); z-index: -1; opacity: 0.15; pointer-events: none; animation: float 40s infinite alternate ease-in-out; }
-        .blob-1 { background: radial-gradient(circle, var(--primary) 0%, transparent 70%); top: calc(-200px + var(--scroll-y, 0) * 0.3px); left: -200px; }
-        .blob-2 { background: radial-gradient(circle, #9333ea 0%, transparent 70%); bottom: calc(-200px - var(--scroll-y, 0) * 0.2px); right: -200px; animation-delay: -7s; }
-        @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(150px, 100px) scale(1.1); } }
+        .skill-category:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+        .category-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .category-number {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .category-symbol {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: var(--bg-soft);
+            color: var(--primary);
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .skill-category h2 {
+            font-size: 1.65rem;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+
+        .category-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-item {
+            padding: 9px 14px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .skill-item:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* BOTTOM NOTE */
+
+        .skills-note {
+            margin-top: 65px;
+            padding: 35px 40px;
+            background: var(--secondary);
+            border-radius: var(--radius-card);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .skills-note-content {
+            max-width: 650px;
+        }
+
+        .skills-note-label {
+            display: block;
+            color: var(--accent);
+            font-family: var(--font-heading);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .skills-note h2 {
+            color: white;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            margin-bottom: 10px;
+        }
+
+        .skills-note p {
+            color: #D0CEC7;
+            font-size: 0.92rem;
+            line-height: 1.8;
+        }
+
+        .skills-note .btn {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .skills-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-note {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
 
         @media (max-width: 768px) {
-            .section-title { font-size: 2rem; }
-            .nav-container { flex-direction: column; gap: 1rem; }
-            .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            .skills-page {
+                padding: 75px 0 90px;
+            }
+
+            .skills-heading {
+                letter-spacing: -2px;
+            }
+
+            .skills-hero {
+                margin-bottom: 50px;
+            }
+
+            .skill-category {
+                padding: 28px;
+            }
         }
 
         @media (max-width: 480px) {
-            .skills-grid { gap: 0.75rem; }
-            .skill-card { width: 100%; justify-content: flex-start; padding: 1rem; }
+            .skills-heading {
+                font-size: 3rem;
+            }
+
+            .skills-description {
+                font-size: 1rem;
+            }
+
+            .skill-category {
+                padding: 24px;
+            }
+
+            .skills-note {
+                padding: 28px 24px;
+            }
+
+            .skills-note .btn {
+                width: 100%;
+            }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .skill-category,
+            .skill-item {
+                transition: none;
+            }
+        }
+        
     </style>
 </head>
+
 <body>
-    <div class="bg-blob blob-1"></div>
-    <div class="bg-blob blob-2"></div>
-    <header>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
         <div class="container nav-container">
+
             <a href="index.html" class="logo">
-                <svg width="45" height="45" viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logoGradient" x1="0" y1="0" x2="45" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs><rect x="2.5" y="2.5" width="40" height="40" rx="10" fill="white" stroke="url(#logoGradient)" stroke-width="3"/><path d="M14 31V14L31 31V14" stroke="url(#logoGradient)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Nisha<span>.</span>
             </a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+            <label for="nav-toggle" class="nav-toggle-label">
+                <span></span>
+            </label>
+
             <nav class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="skills.html">Skills</a>
+                <a href="skills.html" class="active">Skills</a>
                 <a href="projects.html">Projects</a>
                 <a href="contact.html">Contact</a>
             </nav>
+
         </div>
     </header>
-    <section id="skills" class="skills">
-      <div class="container">
-        <h3 class="section-title">🧠 My Toolkit</h3>
-        <p class="skills-intro">Here are some of the technologies and tools I use to bring projects to life:</p>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#E34F26"><path d="M12 2L1.5 5l1.5 14L12 22l9-3 1.5-14L12 2zm0 17.4L5.6 17.6l-.8-8.6h14.4l-.8 8.6L12 19.4z"/></svg>
-            HTML5
-          </div>
-          <div class="skill-card">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#1572B6"><path d="M12 2L1.5 5l1.5 14L12 22l9-3 1.5-14L12 2zm0 17.4L5.6 17.6l-.8-8.6h14.4l-.8 8.6L12 19.4z"/></svg>
-            CSS3
-          </div>
-          <div class="skill-card">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#38B2AC"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg>
-            Tailwind CSS
-          </div>
-          <div class="skill-card">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#31A8FF"><path d="M0 0v24h24V0H0zm19.1 19.5h-6.2v-1.3c.5.2 1.1.3 1.6.3 1.9 0 3.1-1 3.1-3.2V9.8h1.5v9.7zm-7.6 0H4.8V4.5h6.9c3.4 0 5.6 2.3 5.6 5.8 0 3.4-2.2 5.7-5.6 5.7H6.4v3.5h5.1v-3.5zm-5.1-5h5c2.5 0 4-1.6 4-4.1 0-2.5-1.5-4.1-4-4.1h-5v8.2z"/></svg>
-            Photoshop
-          </div>
-          <div class="skill-card">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#21759B"><path d="M12.035 0C5.406 0 0 5.406 0 12.035c0 5.107 3.19 9.457 7.715 11.224L3.43 9.875a.323.323 0 0 1-.02-.117c0-1.28.41-2.442 1.113-3.38C3.126 7.91 2.348 9.89 2.348 12.035c0 2.25.77 4.32 2.07 5.977L9.85 4.16c-1.21.43-2.266 1.133-3.113 2.03zm9.617 12.035c0-1.426-.293-2.754-.82-3.965l-4.22 12.54c3.008-1.64 5.04-4.844 5.04-8.575zM12.035 24c2.832 0 5.43-1.016 7.422-2.715l-6.29-18.164-5.8 17.207C9.22 21.988 12.035 24 12.035 24zm-2.87-2.227l-3.3-9.883c-.118-.332-.215-.664-.215-1.016 0-1.113.84-2.11 1.914-2.11.996 0 1.777.742 1.934 1.7l3.69 11.035c-1.484.176-2.89-.02-4.023.274zm8.79-1.543l-3.516-10.293c.156-.957.938-1.7 1.934-1.7 1.074 0 1.914.996 1.914 2.11 0 .352-.098.684-.215 1.016l-2.637 7.91c.898-.234 1.758-.625 2.52-1.043zM12.035 2.344c1.836 0 3.535.547 4.96 1.484L12.035 17.656 7.074 3.828c1.426-.937 3.125-1.484 4.96-1.484z"/></svg>
-            WordPress
-          </div>
-          <div class="skill-card">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#F7DF1E"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M1.5 1.5h21v21h-21V1.5zM15.4 16.5c0 1.2-.7 1.8-1.8 1.8-.8 0-1.4-.3-1.8-.8l1.1-.7c.2.3.4.4.7.4.3 0 .5-.1.5-.4V9.8h1.5v6.7zm4.2-.1c0 1.3-.9 1.9-2.1 1.9-1.2 0-2-.5-2.4-1.3l1.2-.7c.3.5.7.8 1.2.8.5 0 .7-.2.7-.5 0-.4-.3-.5-.9-.8l-.4-.2c-.9-.4-1.4-.9-1.4-1.9 0-1.1.8-1.9 2-1.9.9 0 1.7.4 2 1.1l-1.1.7c-.2-.4-.5-.6-.9-.6-.3 0-.6.1-.6.4 0 .3.2.4.7.6l.4.2c1.1.4 1.6 1 1.6 2z"/></svg>
-            JavaScript
-          </div>
-        </div>
-      </div>
-    </section>
-    <footer>
-        <div class="container">
-            <div class="footer-socials">
-                <a href="#" class="social-link" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 20.0125 9.5125 19.2C7.0375 19.675 6.3375 18.5375 6.15 18.0875C6.0375 17.8125 5.55 17.1 5.175 16.8375C4.875 16.625 4.375 16.125 5.1625 16.1125C5.875 16.1 6.4375 16.7375 6.625 17.025C7.425 18.4125 8.8125 17.975 9.325 17.75C9.4125 17.1875 9.65 16.825 9.8875 16.625C7.975 16.4125 5.95 15.6875 5.95 12.475C5.95 11.4625 6.3 10.65 6.875 10.025C6.775 9.7875 6.5 9.0375 6.975 8.075C6.975 8.075 7.725 7.8375 9.525 9.025C10.225 8.825 11.1125 8.725 12 8.725C12.8875 8.725 13.775 8.825 14.475 9.025C16.275 7.8375 17.025 8.075 17.025 8.075C17.5 9.0375 17.225 9.7875 17.125 10.025C17.7 10.65 18.05 11.4625 18.05 12.475C18.05 15.7 16.025 16.4125 14.1125 16.625C14.425 16.8875 14.725 17.425 14.725 18.2625C14.725 19.5125 14.7125 20.8125C14.7125 21.075 14.9 21.375 15.4 21.2875C19.1375 20.1625 22 16.425 22 12C22 6.475 17.525 2 12 2Z"></path></svg></a>
-                <a href="#" class="social-link" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452H16.94V14.928C16.94 13.616 16.916 11.936 15.102 11.936C13.282 11.936 12.974 13.34 12.974 14.826V20.452H9.468V9.048H12.84V10.62H12.888C13.38 9.736 14.538 8.728 16.242 8.728C19.882 8.728 20.448 11.12 20.448 14.214V20.452ZM5.434 7.624C4.274 7.624 3.342 6.692 3.342 5.532C3.342 4.37 4.274 3.44 5.434 3.44C6.594 3.44 7.526 4.37 7.526 5.532C7.526 6.692 6.594 7.624 5.434 7.624ZM7.136 20.452H3.732V9.048H7.136V20.452ZM22.225 0H1.771C0.791 0 0 0.774 0 1.729V22.27C0 23.226 0.791 24 1.771 24H22.225C23.205 24 24 23.226 24 22.27V1.729C24 0.774 23.205 0 22.225 0Z"></path></svg></a>
-                <a href="#" class="social-link" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231L18.244 2.25zM17.5 19.5h1.57l-8.5-11.25h-1.685l8.5 11.25z"></path></svg></a>
+
+
+    <!-- SKILLS SECTION -->
+
+    <main>
+
+        <section class="skills-page">
+
+            <div class="container">
+
+                
+<div class="skills-hero">
+
+    <div class="skills-hero-content">
+
+        <span class="skills-eyebrow">
+            03 / MY TOOLKIT
+        </span>
+
+        <h1 class="skills-heading">
+            A mix of logic,
+            <span>technology</span>
+            & creativity.
+        </h1>
+
+        <p class="skills-description">
+            From building web interfaces to experimenting
+            with electronics and working with data, these
+            are the tools and technologies that shape
+            the way I approach problems and create things.
+        </p>
+
+    </div>
+
+    <div class="skills-visual" aria-hidden="true">
+
+        <div class="visual-orbit"></div>
+
+        <span class="visual-star">✳</span>
+
+        <div class="visual-window">
+
+            <div class="visual-window-top">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
-            <p>© 2025 Nisha. Built with ❤️ using HTML & CSS.</p>
+
+            <div class="visual-code">&lt;/&gt;</div>
+
+            <div class="visual-line one"></div>
+            <div class="visual-line two"></div>
+
         </div>
+
+        <div class="visual-square"></div>
+
+    </div>
+
+</div>
+
+
+
+                <!-- SKILL CATEGORIES -->
+
+                <div class="skills-categories">
+
+
+                    <!-- CATEGORY 01 -->
+
+                    <article class="skill-category">
+
+                        <div class="category-top">
+                            <span class="category-number">01 / DEVELOPMENT</span>
+                            <div class="category-symbol">&lt;/&gt;</div>
+                        </div>
+
+                        <h2>Web Development</h2>
+
+                        <p class="category-description">
+                            Creating responsive websites and exploring
+                            modern front-end development.
+                        </p>
+
+                        <div class="skill-list">
+                            <span class="skill-item">HTML5</span>
+                            <span class="skill-item">CSS3</span>
+                            <span class="skill-item">JavaScript</span>
+                            <span class="skill-item">Tailwind CSS</span>
+                            <span class="skill-item">React</span>
+                            <span class="skill-item">WordPress</span>
+                            <span class="skill-item">Node.js</span>
+                            <span class="skill-item">Express.js</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- CATEGORY 02 -->
+
+                    <article class="skill-category">
+
+                        <div class="category-top">
+                            <span class="category-number">02 / ELECTRONICS</span>
+                            <div class="category-symbol">⌁</div>
+                        </div>
+
+                        <h2>Electronics & Embedded</h2>
+
+                        <p class="category-description">
+                            Exploring hardware, microcontrollers,
+                            circuit simulation and embedded systems.
+                        </p>
+
+                        <div class="skill-list">
+                            <span class="skill-item">Arduino</span>
+                            <span class="skill-item">ESP32</span>
+                            <span class="skill-item">PSpice</span>
+                            <span class="skill-item">Scilab</span>
+                            <span class="skill-item">8085</span>
+                            <span class="skill-item">8086</span>
+                            <span class="skill-item">Embedded Systems</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- CATEGORY 03 -->
+
+                    <article class="skill-category">
+
+                        <div class="category-top">
+                            <span class="category-number">03 / PROGRAMMING & DATA</span>
+                            <div class="category-symbol">{ }</div>
+                        </div>
+
+                        <h2>Programming & Data</h2>
+
+                        <p class="category-description">
+                            Working with programming languages,
+                            databases and structured data.
+                        </p>
+
+                        <div class="skill-list">
+                            <span class="skill-item">Python</span>
+                            <span class="skill-item">SQL</span>
+                            <span class="skill-item">MySQL</span>
+                            <span class="skill-item">Microsoft Excel</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- CATEGORY 04 -->
+
+                    <article class="skill-category">
+
+                        <div class="category-top">
+                            <span class="category-number">04 / TOOLS & DESIGN</span>
+                            <div class="category-symbol">✳</div>
+                        </div>
+
+                        <h2>Tools & Creative Work</h2>
+
+                        <p class="category-description">
+                            Using development tools and creative
+                            platforms to bring ideas together.
+                        </p>
+
+                        <div class="skill-list">
+                            <span class="skill-item">Git</span>
+                            <span class="skill-item">GitHub</span>
+                            <span class="skill-item">VS Code</span>
+                            <span class="skill-item">Photopea</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- BOTTOM CTA -->
+
+                <div class="skills-note">
+
+                    <div class="skills-note-content">
+
+                        <span class="skills-note-label">
+                            ALWAYS LEARNING
+                        </span>
+
+                        <h2>My toolkit keeps evolving.</h2>
+
+                        <p>
+                            I'm constantly exploring new technologies,
+                            improving my existing skills and finding
+                            interesting ways to connect electronics,
+                            development and creativity.
+                        </p>
+
+                    </div>
+
+                    <a href="projects.html" class="btn btn-primary">
+                        Explore my projects →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+            <a href="index.html" class="logo footer-logo">
+                Nisha<span>.</span>
+            </a>
+
+            <p>© 2026 Nisha. Built with curiosity and code.</p>
+
+            <a href="projects.html" class="footer-github">
+                Explore Projects →
+            </a>
+
+        </div>
+
     </footer>
+
+
     <script>
-        window.addEventListener("scroll", () => {
-            document.documentElement.style.setProperty('--scroll-y', window.scrollY);
-        });
+        // Close mobile navigation after selecting a page
 
         document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const target = link.getAttribute('href');
-                document.querySelector('header').style.transform = 'translateY(-100%)';
-                
-                setTimeout(() => { window.location.href = target; }, 500);
+            link.addEventListener('click', () => {
+                document.getElementById('nav-toggle').checked = false;
             });
         });
     </script>
+
 </body>
 </html>
