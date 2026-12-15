@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean & Brew | An Extraordinary Coffee Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-dark: #2c1810;
+            --coffee-medium: #6f4e37;
+            --coffee-light: #d7ccc8;
+            --accent: #c0a080;
+            --cream: #faf7f2;
+            --current-bean-color: #faf7f2;
+            --current-crease-color: rgba(44, 24, 16, 0.4);
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; 
+            color: var(--coffee-dark); 
+            background-color: var(--cream);
+            line-height: 1.6;
+        }
+
+        header { 
+            background: rgba(44, 24, 16, 0.95); 
+            backdrop-filter: blur(10px);
+            color: #fff; 
+            padding: 1.2rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo { 
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav a { 
+            color: #fff; 
+            text-decoration: none; 
+            margin-left: 2rem; 
+            font-weight: 300;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1950&q=80'), var(--coffee-dark); 
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center; 
+            color: white; 
+        }
+
+        .hero h1 { 
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem); 
+            margin-bottom: 0.5rem; 
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+        }
+
+        .menu { padding: 5rem 5%; max-width: 1200px; margin: 0 auto; }
+        
+        .menu h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid var(--coffee-light); 
+            padding: 1.5rem 0.5rem; 
+            transition: all 0.3s ease; 
+        }
+
+        .menu-item:hover { 
+            transform: translateX(10px);
+            border-bottom-color: var(--accent);
+        }
+
+        .menu-item span:first-child { font-weight: 600; font-size: 1.1rem; }
+        .menu-item span:last-child { color: var(--coffee-medium); font-weight: 400; }
+
+        .btn { 
+            background: var(--accent); 
+            padding: 1rem 2rem; 
+            text-decoration: none; 
+            color: white; 
+            border-radius: 50px; 
+            display: inline-block; 
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1.2s ease-out 0.6s both;
+        }
+
+        .btn:hover { background: var(--coffee-dark); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* Menu Cards & Slider */
+        .slider-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden; /* Hide cards outside the view */
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            padding-bottom: 1rem; /* Space for shadow */
+        }
+
+        .menu-card {
+            flex: 0 0 calc(25% - 2rem); /* Show 4 cards at a time */
+            min-height: 550px;
+            min-width: 0; /* Allow shrinking */
+            box-sizing: border-box;
+            padding: 1.5rem;
+            text-align: center;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin: 0 1rem; /* Spacing between cards */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            display: block;
+        }
+
+        .menu-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .menu-card-img::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(44, 24, 16, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .menu-card:hover .menu-card-img::after {
+            opacity: 1;
+        }
+
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--coffee-dark);
+        }
+
+        .menu-card p {
+            font-size: 0.95rem;
+            color: var(--coffee-medium);
+            margin-bottom: 1rem;
+            flex-grow: 1; /* Allow description to take available space */
+        }
+
+        .menu-card span {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--accent);
+            display: block; /* Ensure price is on its own line */
+            margin-top: 0.5rem;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(44, 24, 16, 0.7); /* Darker, semi-transparent */
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            z-index: 10;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .slider-btn:hover {
+            background-color: var(--coffee-dark);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev-btn { left: 10px; }
+        .next-btn { right: 10px; }
+
+        .slider-dots {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--coffee-light);
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .dot.active {
+            background-color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* Responsive adjustments for slider */
+        @media (max-width: 1100px) {
+            .menu-card {
+                flex: 0 0 calc(33.33% - 2rem); /* Show 3 cards on tablets */
+            }
+        }
+
+        @media (max-width: 850px) {
+            .menu-card {
+                flex: 0 0 calc(50% - 2rem); /* Show 2 cards on medium screens */
+            }
+            .slider-btn {
+                padding: 0.6rem 1rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-card {
+                flex: 0 0 calc(100% - 2rem); /* Show 1 card on small screens */
+                margin: 0 1rem; /* Keep some side margin */
+            }
+            .slider-btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 1rem;
+            }
+            .prev-btn { left: 5px; }
+            .next-btn { right: 5px; }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--coffee-dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 5%;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--coffee-dark);
+        }
+
+        .contact-section p {
+            font-size: 1.1rem;
+            color: var(--coffee-medium);
+            margin-bottom: 3rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            border: 1px solid var(--coffee-light);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--coffee-dark);
+            background-color: white;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(192, 160, 128, 0.2); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">BEAN & BREW</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1>Fresh Coffee, Daily.</h1>
+        <p>Crafting moments that linger beyond the last sip.</p>
+        <a href="#menu" class="btn">View Menu</a>
+    </section>
+    <section id="menu" class="menu reveal">
+        <h2>Our Curated Selection</h2>
+        <!-- Slider logic and cards here -->
+    </section>
+    <section id="contact" class="contact-section reveal">
+        <h2>Get in Touch</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="6" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+    <footer id="footer-contact">
+        <p>&copy; 2025 Bean & Brew. All rights reserved.</p>
+    </footer>
+    <script>
+        // JavaScript for reveal animations and slider functionality
+    </script>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean & Brew | An Extraordinary Coffee Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-dark: #2c1810;
+            --coffee-medium: #6f4e37;
+            --coffee-light: #d7ccc8;
+            --accent: #c0a080;
+            --cream: #faf7f2;
+            --current-bean-color: #faf7f2;
+            --current-crease-color: rgba(44, 24, 16, 0.4);
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0; 
+            color: var(--coffee-dark); 
+            background-color: var(--cream);
+            line-height: 1.6;
+        }
+
+        header { 
+            background: rgba(44, 24, 16, 0.95); 
+            backdrop-filter: blur(10px);
+            color: #fff; 
+            padding: 1.2rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo { 
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-toggle { display: none; }
+        .nav-toggle-label { display: none; cursor: pointer; }
+        .nav-toggle-label span,
+        .nav-toggle-label span::before,
+        .nav-toggle-label span::after {
+            display: block; background: #fff; height: 2px; width: 25px;
+            border-radius: 2px; position: relative; transition: all 0.3s;
+        }
+        .nav-toggle-label span::before, .nav-toggle-label span::after { content: ''; position: absolute; }
+        .nav-toggle-label span::before { bottom: 8px; }
+        .nav-toggle-label span::after { top: 8px; }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 300;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1950&q=80'), var(--coffee-dark); 
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: scroll; /* Changed to scroll for better mobile performance */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center; 
+            color: white; 
+        }
+
+        .hero h1 { 
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem); 
+            margin-bottom: 0.5rem; 
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+        }
+
+        .menu { padding: 5rem 5%; max-width: 1200px; margin: 0 auto; }
+        
+        .menu h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid var(--coffee-light); 
+            padding: 1.5rem 0.5rem; 
+            transition: all 0.3s ease; 
+        }
+
+        .menu-item:hover { 
+            transform: translateX(10px);
+            border-bottom-color: var(--accent);
+        }
+
+        .menu-item span:first-child { font-weight: 600; font-size: 1.1rem; }
+        .menu-item span:last-child { color: var(--coffee-medium); font-weight: 400; }
+
+        .btn { 
+            background: var(--accent); 
+            padding: 1rem 2rem; 
+            text-decoration: none; 
+            color: white; 
+            border-radius: 50px; 
+            display: inline-block; 
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1.2s ease-out 0.6s both;
+        }
+
+        .btn:hover { background: var(--coffee-dark); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* Menu Cards & Slider */
+        .slider-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden; /* Hide cards outside the view */
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            padding-bottom: 1rem; /* Space for shadow */
+        }
+
+        .menu-card {
+            flex: 0 0 calc(25% - 2rem); /* Show 4 cards at a time */
+            min-height: 500px;
+            min-width: 0; /* Allow shrinking */
+            box-sizing: border-box;
+            padding: 1.5rem;
+            text-align: center;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin: 0 1rem; /* Spacing between cards */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            display: block;
+        }
+
+        .menu-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .menu-card-img::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(44, 24, 16, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .menu-card:hover .menu-card-img::after {
+            opacity: 1;
+        }
+
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--coffee-dark);
+        }
+
+        .menu-card p {
+            font-size: 0.95rem;
+            color: var(--coffee-medium);
+            margin-bottom: 1rem;
+            flex-grow: 1; /* Allow description to take available space */
+        }
+
+        .menu-card span {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--accent);
+            display: block; /* Ensure price is on its own line */
+            margin-top: 0.5rem;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(44, 24, 16, 0.7); /* Darker, semi-transparent */
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            z-index: 10;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .slider-btn:hover {
+            background-color: var(--coffee-dark);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev-btn { left: 10px; }
+        .next-btn { right: 10px; }
+
+        .slider-dots {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--coffee-light);
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .dot.active {
+            background-color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* Responsive adjustments for slider */
+        @media (max-width: 1100px) {
+            .menu-card {
+                flex: 0 0 calc(33.33% - 2rem); /* Show 3 cards on tablets */
+                min-height: 480px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .menu-card {
+                flex: 0 0 calc(50% - 2rem); /* Show 2 cards on medium screens */
+                min-height: 450px;
+            }
+            .slider-btn {
+                padding: 0.6rem 1rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slider-container { overflow: visible; }
+            .slider-wrapper {
+                flex-direction: column;
+                transform: none !important;
+                gap: 1.5rem;
+            }
+            .menu-card {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 1.5rem;
+            }
+            .menu-card-img { height: 180px; }
+            .menu-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+            .menu-card p { font-size: 0.95rem; margin-bottom: 1rem; }
+            .menu-card span { font-size: 1.2rem; }
+            
+            .slider-btn, .slider-dots {
+                display: none;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--coffee-dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem; /* Keep padding */
+            margin-top: auto; /* Push to bottom */
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 5%;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--coffee-dark);
+        }
+
+        .contact-section p {
+            font-size: 1.1rem;
+            color: var(--coffee-medium);
+            margin-bottom: 3rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            border: 1px solid var(--coffee-light);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--coffee-dark);
+            background-color: white;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(192, 160, 128, 0.2); }
+
+        @media (max-width: 768px) {
+            header { flex-direction: row; padding: 1.2rem 5%; }
+            .nav-toggle-label { display: block; }
+            nav {
+                position: fixed; top: 65px; left: 0; width: 100%;
+                background: rgba(44, 24, 16, 0.98);
+                display: flex; flex-direction: column; align-items: center;
+                padding: 2rem 0; gap: 1.5rem;
+                opacity: 0; transform: translateY(-10px); pointer-events: none;
+                transition: all 0.3s ease;
+            }
+            .nav-toggle:checked ~ nav { opacity: 1; transform: translateY(0); pointer-events: auto; }
+            .nav-toggle:checked + .nav-toggle-label span { background: transparent; }
+            .nav-toggle:checked + .nav-toggle-label span::before { transform: rotate(45deg); bottom: 0; }
+            .nav-toggle:checked + .nav-toggle-label span::after { transform: rotate(-45deg); top: 0; }
+            nav a { margin: 0; font-size: 1rem; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1rem; padding: 0 1rem; }
+            .menu h2, .contact-section h2 { font-size: 2rem; }
+        }
+
+        /* Cursor Bean Effect */
+        .cursor-bean {
+            position: fixed;
+            width: 10px;
+            height: 14px;
+            background-color: var(--current-bean-color);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10001;
+            animation: beanFall 0.8s ease-out forwards;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+        }
+        .cursor-bean::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            width: 1px;
+            height: 80%;
+            background: var(--current-crease-color);
+            transform: translateX(-50%) rotate(2deg);
+        }
+        @keyframes beanFall {
+            0% { transform: translate(-50%, -50%) scale(var(--size)) rotate(var(--rot)); opacity: 1; }
+            100% { transform: translate(-50%, 30px) scale(calc(var(--size) * 0.5)) rotate(calc(var(--rot) + 45deg)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">BEAN & BREW</div>
+        <nav>
+            <a href="index.html" style="margin-left: 0; margin-right: 2rem; color: var(--accent); font-weight: 600;">← Portfolio</a>
+            <a href="#">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1>Fresh Coffee, Daily.</h1>
+        <p>Crafting moments that linger beyond the last sip.</p>
+        <a href="#menu" class="btn">View Menu</a>
+    </section>
+
+    <section id="menu" class="menu reveal">
+        <h2>Our Curated Selection</h2>
+        <div class="slider-container">
+            <div class="slider-wrapper">
+                <div class="menu-card">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" alt="Classic Espresso">
+                    </div>
+                    <h3>Classic Espresso</h3>
+                    <p>A rich, concentrated shot of pure coffee essence, perfectly extracted.</p>
+                    <span>₹240</span>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80" alt="Velvet Cappuccino">
+                    </div>
+                    <h3>Velvet Cappuccino</h3>
+                    <p>Smooth espresso with steamed milk and a delicate layer of foam.</p>
+                    <span>₹320</span>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=600&q=80" alt="Artisan Latte">
+                    </div>
+                    <h3>Artisan Latte</h3>
+                    <p>Our signature latte, crafted with precision and beautiful latte art.</p>
+                    <span>₹350</span>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Cold Brew Reserve">
+                    </div>
+                    <h3>Cold Brew Reserve</h3>
+                    <p>Slow-steeped for 18 hours, delivering a smooth, low-acid coffee.</p>
+                    <span>₹380</span>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" alt="Macchiato">
+                    </div>
+                    <h3>Caramel Macchiato</h3>
+                    <p>Espresso marked with a dollop of foamed milk and a drizzle of caramel.</p>
+                    <span>₹310</span>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=600&q=80" alt="Mocha Truffle">
+                    </div>
+                    <h3>Mocha Truffle</h3>
+                    <p>Rich chocolate, espresso, and steamed milk, a delightful indulgence.</p>
+                    <span>₹420</span>
+                </div>
+            </div>
+            <button class="slider-btn prev-btn">&lt;</button>
+            <button class="slider-btn next-btn">&gt;</button>
+        </div>
+        <div class="slider-dots"></div>
+    </section>
+
+    <section id="contact" class="contact-section reveal">
+        <h2>Get in Touch</h2>
+        <p>We'd love to hear from you! Whether it's a question about our beans, a catering inquiry, or just to say hello, drop us a line.</p>
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="6" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Renamed footer ID to avoid conflict with new contact section -->
+    <footer id="footer-contact">
+        <p>&copy; 2025 Bean & Brew. All rights reserved.</p>
+        <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 1rem;">Experience the extraordinary.</p>
+    </footer>
+
+    <script>
+        // Reveal elements on scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+
+            // Change bean roast (color) based on scroll position
+            const menuSection = document.getElementById('menu');
+            const menuRect = menuSection.getBoundingClientRect();
+            if (menuRect.top < window.innerHeight / 2 && menuRect.bottom > window.innerHeight / 2) {
+                document.documentElement.style.setProperty('--current-bean-color', '#2c1810'); // Dark Roast
+                document.documentElement.style.setProperty('--current-crease-color', 'rgba(255,255,255,0.2)');
+            } else {
+                document.documentElement.style.setProperty('--current-bean-color', '#faf7f2'); // Light Roast
+                document.documentElement.style.setProperty('--current-crease-color', 'rgba(44, 24, 16, 0.4)');
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        reveal(); // Check on load
+    </script>
+
+    <script>
+        // Slider functionality
+        const sliderWrapper = document.querySelector('.slider-wrapper');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const sliderDotsContainer = document.querySelector('.slider-dots');
+        const menuCards = document.querySelectorAll('.menu-card');
+
+        let currentIndex = 0;
+        let cardsPerPage = 4; // Default for large screens
+
+        function updateCardsPerPage() {
+            if (window.innerWidth <= 480) {
+                cardsPerPage = 1;
+            } else if (window.innerWidth <= 850) {
+                cardsPerPage = 2;
+            } else if (window.innerWidth <= 1100) {
+                cardsPerPage = 3;
+            } else {
+                cardsPerPage = 4;
+            }
+            // Recalculate currentIndex to ensure it's within bounds for new cardsPerPage
+            const totalPages = Math.ceil(menuCards.length / cardsPerPage);
+            if (currentIndex >= totalPages) {
+                currentIndex = totalPages > 0 ? totalPages - 1 : 0;
+            }
+            showSlide(currentIndex); // Re-render slider with new cardsPerPage
+            generateDots();
+        }
+
+        function showSlide(index) {
+            const totalCards = menuCards.length;
+            const totalPages = Math.ceil(totalCards / cardsPerPage);
+
+            if (index < 0) {
+                currentIndex = totalPages - 1;
+            } else if (index >= totalPages) {
+                currentIndex = 0;
+            } else {
+                currentIndex = index;
+            }
+
+            // Use the already calculated totalPages variable to move the slider
+            const offset = -currentIndex * (100 / totalPages);
+            sliderWrapper.style.transform = `translateX(${offset}%)`;
+            updateDots();
+        }
+
+        function generateDots() {
+            sliderDotsContainer.innerHTML = '';
+            const totalPages = Math.ceil(menuCards.length / cardsPerPage);
+            for (let i = 0; i < totalPages; i++) {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                dot.addEventListener('click', () => showSlide(i));
+                sliderDotsContainer.appendChild(dot);
+            }
+            updateDots(); // Set initial active dot
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.slider-dots .dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+        nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+
+        // Initialize slider
+        window.addEventListener('resize', updateCardsPerPage);
+        updateCardsPerPage(); // Initial call to set cardsPerPage and generate dots
+
+        // Coffee Bean Cursor Effect
+        let lastX = 0;
+        let lastY = 0;
+        document.addEventListener('mousemove', (e) => {
+            const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+            if (dist < 25) return; // Spawns a bean every 25px of movement
+
+            lastX = e.clientX;
+            lastY = e.clientY;
+
+            const bean = document.createElement('div');
+            bean.className = 'cursor-bean';
+            bean.style.left = `${e.clientX}px`;
+            bean.style.top = `${e.clientY}px`;
+            bean.style.setProperty('--rot', `${Math.random() * 360}deg`);
+            bean.style.setProperty('--size', `${0.8 + Math.random() * 0.5}`); // Randomizes bean size
+            
+            document.body.appendChild(bean);
+            setTimeout(() => bean.remove(), 800);
+        });
+    </script>
+</body>
+</html>

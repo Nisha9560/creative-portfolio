@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Art | Mountain Sunset</title>
+    <style>
+        :root {
+            --sky-top: #2c3e50;
+            --sky-bottom: #fd746c;
+            --sun: #ffce00;
+            --mtn-back: #4b384c;
+            --mtn-mid: #2c1e2d;
+            --mtn-front: #1a0f1a;
+            --stars-opacity: 0;
+            --brightness: 1;
+        }
+
+        .canvas.night {
+            --sky-top: #0f172a;
+            --sky-bottom: #1e293b;
+            --sun: #f1f5f9;
+            --stars-opacity: 1;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1a1a1a;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .canvas {
+            position: relative;
+            width: 95%;
+            max-width: 800px;
+            aspect-ratio: 8 / 5;
+            background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transition: background 1s ease;
+            cursor: crosshair;
+            filter: brightness(var(--brightness));
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            bottom: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18%;
+            aspect-ratio: 1;
+            background: radial-gradient(circle, var(--sun) 0%, #ff7e5f 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 40px var(--sun);
+            animation: pulse 4s infinite ease-in-out;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 1s ease, box-shadow 1s ease;
+        }
+
+        /* Mountains */
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            width: 110%;
+            left: -5%;
+            transition: transform 0.1s ease-out;
+        }
+
+        .mtn-back {
+            height: 50%;
+            background-color: var(--mtn-back);
+            clip-path: polygon(0% 100%, 20% 30%, 45% 70%, 70% 20%, 100% 100%);
+            opacity: 0.8;
+        }
+
+        .mtn-mid {
+            height: 36%;
+            background-color: var(--mtn-mid);
+            clip-path: polygon(0% 100%, 15% 50%, 35% 20%, 60% 60%, 85% 30%, 100% 100%);
+        }
+
+        .mtn-front {
+            height: 24%;
+            background-color: var(--mtn-front);
+            clip-path: polygon(0% 100%, 25% 40%, 50% 70%, 75% 30%, 100% 100%);
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: var(--stars-opacity);
+            transition: opacity 1s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            font-size: 14px;
+            z-index: 10;
+        }
+
+        /* --- New Controls UI --- */
+        .controls-panel {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .control-group { display: flex; flex-direction: column; gap: 5px; }
+        .weather-btns { display: flex; gap: 5px; }
+        .weather-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .weather-btn.active { background: var(--sun); color: var(--mtn-front); font-weight: bold; }
+
+        /* --- Weather Overlays --- */
+        .rain-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            pointer-events: none;
+            display: none;
+        }
+        .raindrop {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            width: 2px;
+            height: 15px;
+            animation: fall linear infinite;
+        }
+        @keyframes fall { to { transform: translateY(500px); } }
+
+        .fog-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            transition: opacity 2s ease;
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Portfolio</a>
+    <div class="canvas">
+        <div class="fog-overlay"></div>
+        <div class="rain-container"></div>
+        <div class="sun"></div>
+        <div class="mountain mtn-back"></div>
+        <div class="mountain mtn-mid"></div>
+        <div class="mountain mtn-front"></div>
+    </div>
+
+    <div class="controls-panel">
+        <div class="control-group">
+            <label>Brightness</label>
+            <input type="range" id="brightnessRange" min="0.3" max="1.5" step="0.1" value="1">
+        </div>
+        <div class="control-group">
+            <label>Weather</label>
+            <div class="weather-btns">
+                <button class="weather-btn active" onclick="setWeather('clear')">Clear</button>
+                <button class="weather-btn" onclick="setWeather('rain')">Rain</button>
+                <button class="weather-btn" onclick="setWeather('fog')">Fog</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.querySelector('.canvas');
+        const sun = document.querySelector('.sun');
+        const mountains = document.querySelectorAll('.mountain');
+        const rainContainer = document.querySelector('.rain-container');
+        const fogOverlay = document.querySelector('.fog-overlay');
+        const brightnessRange = document.getElementById('brightnessRange');
+
+        // Create Stars
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 60 + '%';
+            canvas.appendChild(star);
+        }
+
+        // Click to toggle Night/Day
+        sun.addEventListener('click', () => {
+            canvas.classList.toggle('night');
+        });
+
+        // Parallax Mouse Movement
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            mountains.forEach((mtn, idx) => {
+                const factor = (idx + 1) * 20; 
+                mtn.style.transform = `translateX(${x * factor}px)`;
+            });
+        });
+
+        // Brightness Control
+        brightnessRange.addEventListener('input', (e) => {
+            document.documentElement.style.setProperty('--brightness', e.target.value);
+        });
+
+        // Weather System
+        function setWeather(type) {
+            // UI Update
+            document.querySelectorAll('.weather-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Reset
+            rainContainer.style.display = 'none';
+            rainContainer.innerHTML = '';
+            fogOverlay.style.opacity = '0';
+
+            if (type === 'rain') {
+                rainContainer.style.display = 'block';
+                for (let i = 0; i < 100; i++) {
+                    const drop = document.createElement('div');
+                    drop.className = 'raindrop';
+                    drop.style.left = Math.random() * 100 + '%';
+                    drop.style.top = Math.random() * -100 + '%';
+                    drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + 's';
+                    drop.style.animationDelay = Math.random() * 2 + 's';
+                    rainContainer.appendChild(drop);
+                }
+            } else if (type === 'fog') {
+                fogOverlay.style.opacity = '1';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Nisha</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap');
+        :root { --primary: #2563eb; --secondary: #475569; --bg-light: #f8fafc; --text-dark: #1e293b; --text-muted: #64748b; }
+        body { display: flex; flex-direction: column; min-height: 100vh; font-family: 'Inter', sans-serif; margin: 0; overflow-x: hidden; line-height: 1.6; color: var(--text-dark); background-color: var(--bg-light); background-image: radial-gradient(#e2e8f0 1px, transparent 1px); background-size: 24px 24px; background-attachment: fixed; }
+        h1, h2, h3, h4, .btn { font-family: 'Poppins', sans-serif; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        header { 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            background: rgba(248, 250, 252, 0.8); 
+            backdrop-filter: blur(10px); 
+            border-bottom: 1px solid #e2e8f0; 
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+        .logo { font-weight: 700; font-size: 1.5rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.2s; position: relative; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: var(--primary); transition: width 0.3s ease; }
+        .nav-links a:hover::after { width: 100%; }
+        .logo svg { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.2)); }
+        .logo:hover svg { transform: rotate(360deg) scale(1.1); filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.4)); }
+        section { padding: 6rem 0; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 2rem; color: var(--primary); font-weight: 700; }
+        .contact-subtitle { text-align: center; margin-bottom: 2rem; max-width: 500px; margin: 0 auto; color: var(--text-muted); }
+        .contact-form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+        .contact-form input, .contact-form textarea { padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; font-family: inherit; }
+        .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s ease; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -10px rgba(37, 99, 235, 0.5); }
+        footer { background: var(--text-dark); color: white; padding: 2rem 0; text-align: center; margin-top: auto; }
+        .footer-socials { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
+        .social-link { color: white; }
+        .bg-blob { position: fixed; width: 55vw; height: 55vw; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; filter: blur(60px); z-index: -1; opacity: 0.15; pointer-events: none; animation: float 40s infinite alternate ease-in-out; }
+        .blob-1 { background: radial-gradient(circle, var(--primary) 0%, transparent 70%); top: calc(-200px + var(--scroll-y, 0) * 0.3px); left: -200px; }
+        .blob-2 { background: radial-gradient(circle, #9333ea 0%, transparent 70%); bottom: calc(-200px - var(--scroll-y, 0) * 0.2px); right: -200px; animation-delay: -7s; }
+        @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(150px, 100px) scale(1.1); } }
+
+        @media (max-width: 768px) {
+            .section-title { font-size: 1.75rem; }
+            .nav-container { flex-direction: column; gap: 1rem; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            section { padding: 4rem 0; }
+            .contact-form { width: 100%; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <svg width="45" height="45" viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logoGradient" x1="0" y1="0" x2="45" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs><rect x="2.5" y="2.5" width="40" height="40" rx="10" fill="white" stroke="url(#logoGradient)" stroke-width="3"/><path d="M14 31V14L31 31V14" stroke="url(#logoGradient)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="skills.html">Skills</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <section id="contact" class="contact container">
+      <h3 class="section-title">📬 Let's Connect</h3>
+      <p class="contact-subtitle">I'm currently available for new opportunities. Have a question or just want to say hi? My inbox is always open!</p>
+      <form action="#" class="contact-form">
+        <input type="text" placeholder="Your Name" name="name" required />
+        <input type="email" placeholder="Your Email" name="email" required />
+        <textarea placeholder="Your Message" name="message" rows="5" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-socials">
+                <a href="#" class="social-link" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.475 2 2 6.475 2 12C2 16.425 4.8625 20.1625 8.8375 21.4875C9.3375 21.575 9.525 21.275 9.525 21.0125C9.525 20.775 9.5125 20.0125 9.5125 19.2C7.0375 19.675 6.3375 18.5375 6.15 18.0875C6.0375 17.8125 5.55 17.1 5.175 16.8375C4.875 16.625 4.375 16.125 5.1625 16.1125C5.875 16.1 6.4375 16.7375 6.625 17.025C7.425 18.4125 8.8125 17.975 9.325 17.75C9.4125 17.1875 9.65 16.825 9.8875 16.625C7.975 16.4125 5.95 15.6875 5.95 12.475C5.95 11.4625 6.3 10.65 6.875 10.025C6.775 9.7875 6.5 9.0375 6.975 8.075C6.975 8.075 7.725 7.8375 9.525 9.025C10.225 8.825 11.1125 8.725 12 8.725C12.8875 8.725 13.775 8.825 14.475 9.025C16.275 7.8375 17.025 8.075 17.025 8.075C17.5 9.0375 17.225 9.7875 17.125 10.025C17.7 10.65 18.05 11.4625 18.05 12.475C18.05 15.7 16.025 16.4125 14.1125 16.625C14.425 16.8875 14.725 17.425 14.725 18.2625C14.725 19.5125 14.7125 20.525 14.7125 20.8125C14.7125 21.075 14.9 21.375 15.4 21.2875C19.1375 20.1625 22 16.425 22 12C22 6.475 17.525 2 12 2Z"></path></svg></a>
+                <a href="#" class="social-link" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452H16.94V14.928C16.94 13.616 16.916 11.936 15.102 11.936C13.282 11.936 12.974 13.34 12.974 14.826V20.452H9.468V9.048H12.84V10.62H12.888C13.38 9.736 14.538 8.728 16.242 8.728C19.882 8.728 20.448 11.12 20.448 14.214V20.452ZM5.434 7.624C4.274 7.624 3.342 6.692 3.342 5.532C3.342 4.37 4.274 3.44 5.434 3.44C6.594 3.44 7.526 4.37 7.526 5.532C7.526 6.692 6.594 7.624 5.434 7.624ZM7.136 20.452H3.732V9.048H7.136V20.452ZM22.225 0H1.771C0.791 0 0 0.774 0 1.729V22.27C0 23.226 0.791 24 1.771 24H22.225C23.205 24 24 23.226 24 22.27V1.729C24 0.774 23.205 0 22.225 0Z"></path></svg></a>
+                <a href="#" class="social-link" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231L18.244 2.25zM17.5 19.5h1.57l-8.5-11.25h-1.685l8.5 11.25z"></path></svg></a>
+            </div>
+            <p>© 2025 Nisha. Built with ❤️ using HTML & CSS.</p>
+        </div>
+    </footer>
+    <script>
+        window.addEventListener("scroll", () => {
+            document.documentElement.style.setProperty('--scroll-y', window.scrollY);
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = link.getAttribute('href');
+                document.querySelector('header').style.transform = 'translateY(-100%)';
+                
+                setTimeout(() => { window.location.href = target; }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
